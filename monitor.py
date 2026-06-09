@@ -1,18 +1,9 @@
-import os
 import requests
 
-BOT_TOKEN = os.environ["BOT_TOKEN"]
-CHAT_ID = os.environ["CHAT_ID"]
+url = "https://planetazdorovo.ru/krasnogorsk/catalog/lekarstva-i-bad/protivovospalitelnye/dostineks-tab-0-5mg-32246/"
 
-message = "Монитор аптек запущен успешно ✅"
+response = requests.get(url, timeout=30)
 
-requests.post(
-    f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage",
-    data={
-        "chat_id": CHAT_ID,
-        "text": message,
-    },
-    timeout=30,
-)
-
-print("Message sent")
+print("Status:", response.status_code)
+print("Length:", len(response.text))
+print(response.text[:500])
